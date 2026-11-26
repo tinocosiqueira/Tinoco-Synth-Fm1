@@ -1,0 +1,26 @@
+Tinoco Synth 1.1 — relatório de validação
+Data: 26/11/2026
+
+Artefato e build
+- Build completo executado com JieLi pi32v2/clang e AC79 SDK V1.2.1.
+- Identidade declarada no pacote: FM-1_925.
+- Imagem de aplicação: 554.788 bytes; pacote FWSC completo (aplicação + loader): 610.286 bytes.
+- A cadeia de build aprovou limites de imagem, RAM (.data + .bss: 69.552/73.728 bytes), pool (330.280/368.640 bytes), seção de execução em RAM e verificação de acesso a registradores.
+- `tests/install_test.py`: passou, incluindo identidade FM-1_925, marcador Felucca do loader, decodificação/comparação da imagem lógica e caminhos simulados de instalação.
+- `node web/test_web.mjs`: passou após atualizar o dispositivo mock para o default Tinoco SOFT PAD da track FM6.
+- Testes web de backup: passaram.
+- Testes focados anteriormente executados: `midi_control_test`, `ui_test`, `fm6_test`, `sound14_test` e `web/test_web.mjs` passaram. O teste de MIDI Learn exercita salvar, limpar e reimportar os mappings após perda simulada da RAM.
+
+Suíte integral
+`sh tests/run_tests.sh` terminou com `HOST TESTS FAILED` (código 1). Não se declara a suíte integral aprovada. Falhas reportadas:
+- CHORD: o cenário de tabela completa de acordes.
+- MOTION/projetos: recusa de probabilidade inválida com hash válido e compatibilidade/restauração de projetos antigos de 89 parâmetros, incluindo motion E0/E1 e SONG.
+- RATCHET: codificação x4 e leitura como x1 de projetos anteriores sem ratchet.
+- Regressão golden: 101 renders analisados; 2 mudaram e 8 presets/renders anteriores não foram encontrados. O relatório indicou zero falhas de saúde, roteamento de voz, orçamento de CPU e crashes. Os goldens não foram atualizados automaticamente.
+- Engine memory: 174 de 720 sequências de troca de engines diferiram da referência 1.4.
+As outras verificações listadas no log, inclusive a comparação de tabelas web que inicialmente falhou, passaram após a correção do mock. O log integral usado para esta avaliação está em `/tmp/tinoco-full-tests-final.log` no ambiente de build; ele não é parte deste pacote de fonte.
+
+Limites importantes
+- Não houve instalação em um FM-1 físico. O erro 258 relatado pelo usuário não foi reproduzido nem declarado resolvido.
+- Downgrade/retorno ao firmware oficial não foi testado em aparelho real. O teste do instalador simulou o fluxo, mas o teste de restauração oficial foi explicitamente ignorado por ausência do pacote `FM-1_v15.fwsc`.
+- Portanto, este pacote é um FWSC completo validado por build e testes de software, mas a compatibilidade de troca de firmware, o erro 258 e a segurança de retorno ao firmware original seguem sem confirmação em hardware.
