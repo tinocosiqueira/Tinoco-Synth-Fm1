@@ -1,69 +1,51 @@
-# Tinoco Synth 1.1 — M‑VAVE FM‑1
-
-
+# Tinoco Synth 1.2 — M‑VAVE FM‑1
 
 Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. Este repositório reúne o pacote instalável, fontes e documentação do projeto.
 
-
-
 ## Downloads
 
+**Firmware pronto para instalação (1.2):** [tinoco-synth-1.2.fwsc](tinoco-synth-1.2.fwsc). É o pacote completo com app e loader. Não instale o arquivo `.bin` isolado que possa aparecer no pacote de fontes.
 
-
-**Firmware pronto para instalação:** [tinoco-synth-fm1-actions-scenes.fwsc](tinoco-synth-fm1-actions-scenes.fwsc). É o pacote completo com app e loader. Não instale o arquivo `.bin` isolado que possa aparecer no pacote de fontes.
-
-
+**Versão anterior (1.1):** [tinoco-synth-fm1-actions-scenes.fwsc](tinoco-synth-fm1-actions-scenes.fwsc).
 
 **Fontes, testes e documentação:** [tinoco-synth-development-source.zip](tinoco-synth-development-source.zip).
 
+**Comandos MIDI:** [lista completa, CC a CC](COMANDOS-MIDI-1.2.md). **Mudanças desta versão:** [notas das correções](NOTAS-CORRECOES-1.2.md). **Resumo:** [funções e sons](RESUMO-TINOCO-SYNTH.md). **Validação:** [relatório de testes](VALIDATION-1.2.txt). **Integridade:** [checksums SHA-256](SHA256SUMS-tinoco-synth-1.2).
 
+## Novidades da 1.2
 
-**Resumo:** [funções e sons](RESUMO-TINOCO-SYNTH.md). **Validação:** [relatório de testes](VALIDATION-1.1.txt). **Integridade:** [checksums SHA-256](SHA256SUMS-tinoco-synth-actions).
+**MIDI Learn de Tap e Mute corrigido.** O Learn de ações passou a rodar antes do mapa fixo de CCs e não descarta mais CCs reservados (64, 1, 11, 76, 77…), que eram recusados em silêncio — a causa do "leu o comando mas não aplicou". Um parâmetro aprendido também passa a ter precedência sobre o mapa fixo.
 
+**Tap tempo com dois toques.** `GLO` + `F4` define o BPM em dois toques. Com clock externo selecionado mas silencioso, os toques assumem o tempo e o clock volta para `INT`.
 
+**Sustain do envelope por MIDI.** Até a 1.1 o único dos quatro estágios do envelope sem comando era o sustain (CC64 é o pedal, não ele). Agora é **CC78**, e os CCs 79–119 cobrem LFO, drive, spread, mute, arp, sequência, voz/unison, glide, filtro, chord, oitava, quantize, transpose, escala, insert, aftertouch, slicer e prioridade.
+
+**Mute por track em quatro caminhos.** `GLO` + tecla preta 1–4, `HOME` > `MUTE` (K1–K4 = T1–T4), `HOME` > `MIXER` (K4) e MIDI Learn (CC por track). É a opção que faltava para o multi layer.
+
+**Cenas pelas teclas.** `GLO` + teclas brancas 9–13 (G4…D5) recuperam a cena da tecla; `REC` + a mesma tecla cicla A→B→C→D→nenhuma, escolha salva nas configurações.
+
+**HOME com seis telas, a segunda é o MIXER.** K1 LEVEL, K2 PAN, K3 REV, K4 MUTE da track selecionada, com as quatro strips abaixo e `MIXER n/4` no rodapé. O knob `ALGORITHM` escolhe a track em qualquer tela.
 
 ## Funções
 
-
-
-**Tracks e Home.** Quatro tracks; telas Home para visualização, canal MIDI individual (1–16 ou `ALL`), oitava, BPM, swing e click/metrônomo.
-
-
+**Tracks e Home.** Quatro tracks; telas Home para visualização, mixer, canal MIDI individual (1–16 ou `ALL`), oitava, mute e BPM/swing/click.
 
 **Filtros globais.** Cutoff e ressonância globais respondem a CC76 e CC77; release global também está disponível. Os controles individuais de filtro e release continuam disponíveis.
 
+**MIDI.** MIDI Learn permite atribuir CC a qualquer parâmetro e às ações (Tap Tempo, mute por track, cenas). O mute usa rampas para suavizar silenciamento e reativação. Program Change seleciona timbres; o valor é zero-based, portanto PC 9 seleciona o décimo timbre.
 
-
-**MIDI.** MIDI Learn permite atribuir CC ao Tap Tempo e ao mute individual de cada track. O mute usa rampas para suavizar silenciamento e reativação. Program Change seleciona timbres; o valor é zero-based, portanto PC 9 seleciona o décimo timbre.
-
-
-
-**Cenas.** Slots A–D de projeto podem ser recuperados por CC ou Program Change e destinam-se a salvar/restaurar o estado completo do projeto.
-
-
+**Cenas.** Slots A–D de projeto podem ser recuperados pelas teclas (GLO + 9–13), por CC ou por Program Change e destinam-se a salvar/restaurar o estado completo do projeto.
 
 **Inicialização.** Arte pixel-art com o título `TINOCO SYNTH` e animação curta.
 
-
-
 ## Sons
-
-
 
 O firmware inclui engines FM6, DRUM, PHYS, VOICE, GRAIN, SAMPLE, SLICE, DIGITAL e ADPCM. O banco FM6 recuperado do Tinoco Synth v1.0 contém `GLASS BELL`, `ROUND BASS`, `BRASS SECT`, `SOFT PAD`, `WOOD BARS`, `DRAWBARS`, `NYLON PICK` e `DX-PIANO`.
 
-
-
 Foram adicionados `GM PIANO` e `GM DRUM` ao fim das listas, sem deslocar presets antigos. O piano usa o multisample existente; a bateria é sintetizada e mapeia notas GM 35–81. Isso não constitui um banco General MIDI completo nem um novo banco de samples de bateria.
-
-
 
 ## Validação e cautelas
 
-
-
-Build e testes focados das funções novas passaram, assim como a simulação local do pacote instalador. A suíte integral ainda apresenta falhas registradas no relatório, incluindo UI, renders de referência e memória de engines.
-
-
+Build concluído e testes focados das funções desta versão aprovados (MIDI/clock, UI, layout de todas as telas, instalador). A suíte host integral tem falhas antigas registradas em `VALIDATION-1.1.txt` (renders de referência e memória de engines), não relacionadas a estas mudanças.
 
 **A instalação e o downgrade não foram testados em hardware. O erro 258 não foi reproduzido nem está comprovadamente corrigido; o retorno ao firmware original também não foi confirmado.** Faça backup antes de atualizar. A compatibilidade física de troca de firmware permanece pendente de validação em um FM‑1 real.

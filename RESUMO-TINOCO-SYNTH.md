@@ -1,14 +1,18 @@
-# Tinoco Synth 1.1 — resumo de funções e sons
+# Tinoco Synth 1.2 — resumo de funções e sons
 
-Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. O pacote completo de instalação é `tinoco-synth-fm1-actions-scenes.fwsc`; o arquivo isolado `tinoco-synth-fm1-actions-scenes-app.bin` é apenas para diagnóstico e não deve ser usado como pacote instalador.
+Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. O pacote completo de instalação é `tinoco-synth-1.2.fwsc`; o arquivo isolado `.bin` que aparece no pacote de fontes é apenas para diagnóstico e não deve ser usado como pacote instalador.
 
 ## Funções
 
-- Quatro tracks independentes. Toques curtos em `Home` percorrem: visão das quatro tracks; seleção do canal MIDI por track (1–16 ou `ALL`); oitava por track; BPM, swing e click/metrônomo. Manter `Home` pressionado preserva o acesso às configurações existentes.
+- Quatro tracks independentes. Toques curtos em `Home` percorrem seis telas: visão das quatro tracks; `MIXER` (K1 LEVEL, K2 PAN, K3 REV, K4 MUTE da track selecionada, com as quatro strips e `MIXER n/4` no rodapé); canal MIDI por track (1–16 ou `ALL`); oitava por track; `MUTE` (K1–K4 = T1–T4); BPM, swing e click/metrônomo. O knob `ALGORITHM` escolhe a track em todas elas. Manter `Home` pressionado preserva o acesso às configurações existentes.
 - Página `GLOBAL FLT` na família FX oferece cutoff global, ressonância global e release global. Cutoff e ressonância globais respondem aos CC76 e CC77. Os parâmetros por track continuam disponíveis; CC72 segue controlando release individual. Release global em 64 é neutro.
-- MIDI Learn permite atribuir CC ao Tap Tempo e a mute de cada track. Mutes são persistentes e usam rampas para reduzir cliques ao silenciar/reativar.
+- MIDI Learn permite atribuir **qualquer CC 0–119** a parâmetros e a ações (Tap Tempo, mute por track, cenas), inclusive os que têm função fixa: o vínculo aprendido ganha do mapa fixo. Mutes são persistentes e usam rampas para reduzir cliques ao silenciar/reativar.
+- Envelope completo por CC: attack (73), decay (75), **sustain (78)** e release (72). CC64 é o pedal, não o sustain. Os CCs 79–119 cobrem LFO, drive, spread, mute, arp, sequência, voz/unison, glide, filtro, chord, oitava, quantize, transpose, escala, insert, aftertouch, slicer e prioridade (lista completa em `COMANDOS-MIDI-1.2.md`).
+- Tap tempo em dois toques (`GLO` + `F4`); com clock externo silencioso os toques assumem e o clock volta para `INT`.
+- Mute por track em quatro caminhos: `GLO` + tecla preta 1–4, `HOME` > `MUTE`, `HOME` > `MIXER` (K4) e MIDI Learn.
+- Cenas pelas teclas: `GLO` + teclas brancas 9–13 (G4…D5) recuperam a cena da tecla; `REC` + a mesma tecla cicla A→B→C→D→nenhuma.
 - Program Change seleciona timbres. O valor MIDI é zero-based: PC 9 (décimo valor na contagem humana) seleciona o décimo timbre da lista.
-- Cenas A–D usam slots completos de projeto e podem ser recuperadas via CC ou Program Change. O projeto guarda o estado do arranjo/configuração (tracks, padrões, automações e patches), não apenas um nome de som.
+- Cenas A–D usam slots completos de projeto e podem ser recuperadas pelas teclas, por CC ou Program Change. O projeto guarda o estado do arranjo/configuração (tracks, padrões, automações e patches), não apenas um nome de som.
 - Inicialização exibe arte pixel-art com o título `TINOCO SYNTH` por cerca de 1,2 s e uma animação simples do sprite de peixe.
 
 ## Engines e conteúdo sonoro
@@ -21,6 +25,6 @@ Foram acrescentados `GM PIANO` e `GM DRUM` ao fim das listas de presets, preserv
 
 ## Validação e ressalvas
 
-O build do pacote e os testes focados das funções MIDI novas passaram, assim como a simulação local do pacote instalador. A suíte integral apresentou falhas em alguns testes de UI, comparação de renders e memória de engines; portanto, ela não está totalmente aprovada. A recuperação oficial V15 não pôde ser testada sem o pacote oficial correspondente.
+O build do pacote (1.2) e os testes focados das funções desta versão passaram — MIDI/clock, UI (incluindo as telas novas), layout de todas as telas e simulação local do pacote instalador. Ver `VALIDATION-1.2.txt`. A suíte integral apresentou falhas em alguns testes de UI, comparação de renders e memória de engines; portanto, ela não está totalmente aprovada. A recuperação oficial V15 não pôde ser testada sem o pacote oficial correspondente.
 
 Não houve teste de instalação/downgrade em um FM‑1 físico. O erro 258 relatado anteriormente não foi reproduzido e não se pode afirmar que esteja corrigido ou garantir que o retorno ao firmware original funcione. Faça backup antes de atualizar.
