@@ -24,7 +24,7 @@ Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. Este 
 
 **Cenas pelas teclas.** `GLO` + teclas brancas 9–13 (G4…D5) recuperam a cena da tecla; `REC` + a mesma tecla cicla A→B→C→D→nenhuma, escolha salva nas configurações.
 
-**Acesso rápido por SAVE.** O toque curto em `SAVE` continua abrindo o salvamento normal. Mantendo `SAVE` pressionado e tocando `OPT1`–`OPT4`, carregue diretamente os projetos A–D; `OPT5` e `OPT6` exibem `OPT EMPTY`. As atribuições existentes de cenas por `GLO`/`REC` permanecem intactas e não existe atribuição `REC+OPT`.
+**Acesso rápido por SAVE.** O toque curto em `SAVE` continua abrindo o salvamento normal. Mantendo `SAVE` pressionado, `OPT1`–`OPT4` piscam suavemente como opções disponíveis; ao tocar uma delas, ela permanece acesa e carrega diretamente o projeto A–D. A combinação é consumida e não toca nota nem executa UNDO. `OPT5` e `OPT6` exibem `OPT EMPTY` e também são consumidas. As atribuições existentes de cenas por `GLO`/`REC` permanecem intactas e não existe atribuição `REC+OPT`.
 
 **HOME com sete telas, a segunda é o MIXER e a última é CLICK.** K1 LEVEL, K2 PAN, K3 REV, K4 MUTE da track selecionada, com as quatro strips abaixo e `MIXER n/4` no rodapé. O knob `ALGORITHM` escolhe a track em qualquer tela. Na tela `HOME > CLICK`, K1 seleciona `CLICK` (OFF/REC/ON), K2 o nível (LOW/MID/HIGH), K3 o COUNT-IN (OFF/1 BAR/2 BARS) e K4 o paneamento (STEREO, SOM L/CLICK R ou SOM R/CLICK L). Os valores são aplicados imediatamente e persistem nas configurações.
 

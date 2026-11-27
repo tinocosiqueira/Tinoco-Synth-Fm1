@@ -8,9 +8,9 @@ Build (JieLi pi32v2 clang, AC79 SDK V1.2.1, tools/build.py)
 --------------------------------------------------------------
   ok  .ram_text: 932 insns, no calls
   ok  .c1_text: 42 insns, only its job called
-  ok  image 559400 B; RAM .data+.bss 69604 B of 73728 B; pool 330288 B of 368640 B
+  ok  image 559624 B; RAM .data+.bss 69604 B of 73728 B; pool 330288 B of 368640 B
   ok  register access: hal/ only (src/, engines/src/, loader/ clean)
-  app      559400 B
+  app      559624 B
   loader     7130 B
   package  610286 B, identity FM-1_925
 
@@ -27,8 +27,9 @@ Validações executadas nesta máquina
 
 Recursos cobertos nesta versão
 ------------------------------
-  * SAVE mantido + OPT1..OPT4 carrega projetos A..D; OPT5/OPT6 exibem OPT EMPTY.
-  * Toque curto em SAVE mantém o salvamento normal; SAVE+OPT consome a combinação.
+  * SAVE mantido + OPT1..OPT4 carrega projetos A..D; as opções disponíveis respiram e a escolhida permanece acesa.
+  * SAVE+OPT é consumido no caminho do teclado/ISR: não gera nota nem UNDO; OPT5/OPT6 exibem OPT EMPTY.
+  * Toque curto em SAVE mantém o salvamento normal.
   * HOME > CLICK: K1 CLICK, K2 LEVEL, K3 COUNT-IN e K4 CLICK PAN.
   * CLICK PAN persistente: STEREO, SOM L/CLICK R e SOM R/CLICK L.
   * A nova tela HOME > CLICK está incluída no ciclo TRACKS → MIXER → MIDI CH → OCTAVE →
@@ -36,7 +37,9 @@ Recursos cobertos nesta versão
 
 Não executado / pendente
 ------------------------
-  * Suíte host integral (tests/run_tests.sh): as falhas antigas registradas em
-    VALIDATION-1.1.txt não foram reavaliadas nesta rodada.
+  * Suíte host integral (tests/run_tests.sh): o link completo não é compatível com as
+    instruções específicas do alvo neste sandbox; a verificação de sintaxe de
+    tests/ui_test.c e tests/ui_render.c passou. As falhas históricas permanecem
+    registradas em VALIDATION-1.1.txt.
   * Instalação, downgrade e erro 258 em um FM-1 físico: não testados. O retorno ao firmware
     oficial não está comprovado.
