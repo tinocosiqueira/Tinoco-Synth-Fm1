@@ -26,7 +26,7 @@ Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. Este 
 
 **Acesso rápido por SAVE.** O toque curto em `SAVE` continua abrindo o salvamento normal. Mantendo `SAVE` pressionado e tocando `OPT1`–`OPT4`, carregue diretamente os projetos A–D; `OPT5` e `OPT6` exibem `OPT EMPTY`. As atribuições existentes de cenas por `GLO`/`REC` permanecem intactas e não existe atribuição `REC+OPT`.
 
-**HOME com seis telas, a segunda é o MIXER.** K1 LEVEL, K2 PAN, K3 REV, K4 MUTE da track selecionada, com as quatro strips abaixo e `MIXER n/4` no rodapé. O knob `ALGORITHM` escolhe a track em qualquer tela.
+**HOME com sete telas, a segunda é o MIXER e a última é CLICK.** K1 LEVEL, K2 PAN, K3 REV, K4 MUTE da track selecionada, com as quatro strips abaixo e `MIXER n/4` no rodapé. O knob `ALGORITHM` escolhe a track em qualquer tela. Na tela `HOME > CLICK`, K1 seleciona `CLICK` (OFF/REC/ON), K2 o nível (LOW/MID/HIGH), K3 o COUNT-IN (OFF/1 BAR/2 BARS) e K4 o paneamento (STEREO, SOM L/CLICK R ou SOM R/CLICK L). Os valores são aplicados imediatamente e persistem nas configurações.
 
 ## Funções
 

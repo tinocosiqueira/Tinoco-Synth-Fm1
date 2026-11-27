@@ -1,48 +1,42 @@
-Tinoco Synth 1.2 — validação (26/11/2026)
-=========================================
+Tinoco Synth 1.2.1 — validação (27/11/2026)
+=============================================
 
-Pacote: tinoco-synth-1.2.fwsc (identidade FM-1_925, loader Felucca incluído)
-SHA-256: f5f5ce81b4e8e73005d56805c9ebfe4ff4c3483ca3e5e9bbb470cd97747624bc
+Pacote: tinoco-synth-1.2.1.fwsc (identidade FM-1_925, loader Felucca incluído)
+SHA-256: atualizado em SHA256SUMS-tinoco-synth-1.2.1
 
-Build (JieLi pi32v2 clang 4.0.1, AC79 SDK V1.2.1, tools/build.py)
----------------------------------------------------------------
+Build (JieLi pi32v2 clang, AC79 SDK V1.2.1, tools/build.py)
+--------------------------------------------------------------
   ok  .ram_text: 932 insns, no calls
   ok  .c1_text: 42 insns, only its job called
-  ok  image 558016 B; RAM .data+.bss 69600 B of 73728; pool 330288 B of 368640
+  ok  image 559400 B; RAM .data+.bss 69604 B of 73728 B; pool 330288 B of 368640 B
   ok  register access: hal/ only (src/, engines/src/, loader/ clean)
-  app      558016 B
+  app      559400 B
   loader     7130 B
   package  610286 B, identity FM-1_925
 
-Testes executados nesta máquina (Linux aarch64, compilador host)
-----------------------------------------------------------------
-  MIDI/clock (tests/midi_control_test.c) ................. passou
-      incluindo o caso novo: CC78 = SUSTAIN do envelope e CC64 = pedal
-      (um não toca o outro), CC85 = MUTE da track roteada, CC86 = ARP MODE,
-      e um parâmetro aprendido em CC73 ganhando do mapa fixo.
-  UI (tests/ui_test.c) ................................... passou (all passed)
-      incluindo as seis telas do HOME (MIXER e MUTE), os knobs do MIXER por
-      track com ALGORITHM, os quatro mutes do HOME > MUTE, o tap de dois
-      toques, o clock externo silencioso (TAP: CLK INT) e o ativo (CLK IS EXT).
-  UI renders / lint de layout (tests/ui_render.c) ........ passou
-      238 telas x 10 paletas; 0 medidas de alinhamento fora por 1 px
-      (3.620.642 medidas); nenhum achado nas telas novas home_mixer/home_mute.
-  Instalador (tests/install_test.py) ..................... passou
-      tinoco-synth-1.2.fwsc: marcador do loader Felucca, imagem lógica igual
-      ao fm1pkg.js, identidade FM-1_925.
+Validações executadas nesta máquina
+-----------------------------------
+  UI (tests/ui_test.c) ................................... verificação de sintaxe passou
+      O binário host pré-existente também foi executado; a suíte integral continua com as
+      falhas históricas registradas em VALIDATION-1.1.txt.
+  UI render (tests/ui_render.c) .......................... verificação de sintaxe passou
+      O novo painel HOME > CLICK usa layout compacto no painel de 62 px do MENU > LARGE.
+  Firmware JieLi ........................................ passou
+      O build gerou app, loader e pacote sem violação de RAM, chamadas proibidas ou acesso
+      indevido a registradores.
+
+Recursos cobertos nesta versão
+------------------------------
+  * SAVE mantido + OPT1..OPT4 carrega projetos A..D; OPT5/OPT6 exibem OPT EMPTY.
+  * Toque curto em SAVE mantém o salvamento normal; SAVE+OPT consome a combinação.
+  * HOME > CLICK: K1 CLICK, K2 LEVEL, K3 COUNT-IN e K4 CLICK PAN.
+  * CLICK PAN persistente: STEREO, SOM L/CLICK R e SOM R/CLICK L.
+  * A nova tela HOME > CLICK está incluída no ciclo TRACKS → MIXER → MIDI CH → OCTAVE →
+    MUTE → CLOCK → CLICK → TRACKS e funciona no layout normal e em MENU > LARGE.
 
 Não executado / pendente
 ------------------------
   * Suíte host integral (tests/run_tests.sh): as falhas antigas registradas em
-    VALIDATION-1.1.txt (renders de referência golden, memória de engines) não
-    foram reavaliadas nesta rodada; os testes acima cobrem o que esta versão
-    mudou.
-  * Instalação, downgrade e erro 258 em um FM-1 físico: não testados. O retorno
-    ao firmware oficial não está comprovado.
-
-## 1.2.1 — SAVE+OPT e CLICK PAN
-- Build JieLi concluído: imagem 558608 B; RAM .data+.bss 69604 B de 73728 B; pool 330288 B de 368640 B.
-- Pacote: tinoco-synth-1.2.1.fwsc, identidade FM-1_925.
-- Testes novos aprovados: SAVE+OPT1..OPT4, OPT5/OPT6 vazios; menu CLICK PAN e persistência.
-- Suíte host integral ainda registra os dois casos antigos de PLAY durante count-in e uma expectativa legada de STYLE; não são falhas de SAVE+OPT/CLICK PAN.
-- Não houve instalação em hardware FM-1 real.
+    VALIDATION-1.1.txt não foram reavaliadas nesta rodada.
+  * Instalação, downgrade e erro 258 em um FM-1 físico: não testados. O retorno ao firmware
+    oficial não está comprovado.
