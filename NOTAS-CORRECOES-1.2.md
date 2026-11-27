@@ -52,8 +52,13 @@ O mute continua com a rampa anti-clique e bloqueando notas novas, inclusive nos 
 - **REC + a mesma tecla** cicla a atribuição: A → B → C → D → nenhuma → A, com mensagem (`KEY 3: SCENE B`).
   A escolha é salva junto com as configurações (campo novo `keyscene`, formato de persistência PER5; quem vem
   do PER4 mantém favoritos e recebe o mapa padrão A B C D nenhuma).
-- A camada GLO desenha as cinco teclas como células compactas (`1A 2B 3C 4D 5-`), destacando a que está sendo
-  escolhida no Learn.
+- A camada GLO desenha as cinco teclas como células compactas (`1A 2B 3C 4D 5-`), destacando a que está sendo escolhida no Learn.
+
+### Acesso rápido por SAVE + OPT (1.2.1)
+- O salvamento normal não muda: toque curto em **SAVE** continua abrindo a área de SAVE/PROJECT para escolher a posição e salvar.
+- Para carregar rapidamente, mantenha **SAVE** pressionado e toque uma tecla OPT: **OPT1 = projeto A**, **OPT2 = B**, **OPT3 = C** e **OPT4 = D**.
+- **OPT5** e **OPT6** são reconhecidas, mas ficam vazias no formato atual de quatro projetos; o aparelho mostra `OPT EMPTY` e não toca a tecla.
+- O combo é consumido antes do hold normal, portanto não executa UNDO e não altera as atribuições existentes de cenas por `GLO`/`REC`.
 
 ### HOME: segunda tela = MIXER (layout da imagem)
 O toque curto em `HOME` percorre agora **seis** telas, na ordem:
@@ -110,3 +115,7 @@ e ATTACK fica no painel.
 ## 4. Validação
 Ver `release/VALIDATION-1.2.txt` para os números do build (tamanho da imagem, RAM, pool), o resultado dos
 testes de host e o que não foi coberto.
+
+## 5. CLICK PAN (1.2.1)
+Em `MENU > AUDIO > CLICK PAN`, o click pode permanecer em **STEREO** (padrão) ou ser separado da música:
+**SOM L/CLICK R** coloca todos os timbres no canal esquerdo e o metrônomo somente no direito; **SOM R/CLICK L** faz o inverso. A separação acontece apenas na saída DAC/line/headphone; USB audio, MIDI e o pan individual dos timbres continuam inalterados. A escolha é persistente.

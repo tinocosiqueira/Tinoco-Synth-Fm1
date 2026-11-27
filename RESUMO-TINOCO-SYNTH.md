@@ -12,7 +12,8 @@ Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. O pac
 - Mute por track em quatro caminhos: `GLO` + tecla preta 1–4, `HOME` > `MUTE`, `HOME` > `MIXER` (K4) e MIDI Learn.
 - Cenas pelas teclas: `GLO` + teclas brancas 9–13 (G4…D5) recuperam a cena da tecla; `REC` + a mesma tecla cicla A→B→C→D→nenhuma.
 - Program Change seleciona timbres. O valor MIDI é zero-based: PC 9 (décimo valor na contagem humana) seleciona o décimo timbre da lista.
-- Cenas A–D usam slots completos de projeto e podem ser recuperadas pelas teclas, por CC ou Program Change. O projeto guarda o estado do arranjo/configuração (tracks, padrões, automações e patches), não apenas um nome de som.
+- Cenas A–D usam slots completos de projeto e podem ser recuperadas pelas teclas, por CC ou Program Change. O projeto guarda o estado do arranjo/configuração (tracks, padrões, automações e patches), não apenas um nome de som. Para acesso rápido, mantenha `SAVE` pressionado e toque `OPT1`–`OPT4` (A–D); `OPT5`/`OPT6` mostram `OPT EMPTY`. O toque curto em `SAVE` continua abrindo o salvamento normal; não há atribuição `REC+OPT`.
+- `MENU > AUDIO > CLICK PAN` oferece `STEREO`, `SOM L/CLICK R` e `SOM R/CLICK L`. No modo solicitado, os timbres vão para a esquerda e o click para a direita; a configuração afeta somente o DAC/saída de fones/linha e é persistente.
 - Inicialização exibe arte pixel-art com o título `TINOCO SYNTH` por cerca de 1,2 s e uma animação simples do sprite de peixe.
 
 ## Engines e conteúdo sonoro

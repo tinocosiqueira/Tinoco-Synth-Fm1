@@ -194,7 +194,8 @@ Não há clock out, CC out de knobs nem MIDI THRU do TRS (o jack é só IN).
 | Nível / pan / sends | HOME > MIXER (K1–K3) | CC7 / CC10 / CC91·93·94 |
 | Envelope | páginas ENV | CC73 / CC75 / **CC78** / CC72 |
 | Filtro | páginas FILTER | CC74 / CC71 (+ CC76/77 globais) |
-| Cena (projeto A–D) | GLO + tecla 9–13; REC + tecla para atribuir | CC/PC aprendido |
+| Cena (projeto A–D) | GLO + tecla 9–13; REC + tecla para atribuir; SAVE mantido + OPT1–OPT4 para acesso rápido | CC/PC aprendido |
+| Roteamento do click | MENU > AUDIO > CLICK PAN: STEREO / SOM L-CLICK R / SOM R-CLICK L | — (configuração local) |
 | Canal MIDI por track | HOME > MIDI CH | — (configuração local) |
 | Oitava por track | HOME > OCTAVE | CC109 |
 

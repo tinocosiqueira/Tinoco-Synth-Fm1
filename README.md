@@ -1,16 +1,16 @@
-# Tinoco Synth 1.2 — M‑VAVE FM‑1
+# Tinoco Synth 1.2.1 — M‑VAVE FM‑1
 
 Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. Este repositório reúne o pacote instalável, fontes e documentação do projeto.
 
 ## Downloads
 
-**Firmware pronto para instalação (1.2):** [tinoco-synth-1.2.fwsc](tinoco-synth-1.2.fwsc). É o pacote completo com app e loader. Não instale o arquivo `.bin` isolado que possa aparecer no pacote de fontes.
+**Firmware pronto para instalação (1.2.1):** [tinoco-synth-1.2.1.fwsc](tinoco-synth-1.2.1.fwsc). É o pacote completo com app e loader. Não instale o arquivo `.bin` isolado que possa aparecer no pacote de fontes.
 
 **Versão anterior (1.1):** [tinoco-synth-fm1-actions-scenes.fwsc](tinoco-synth-fm1-actions-scenes.fwsc).
 
-**Fontes, testes e documentação:** [tinoco-synth-development-source.zip](tinoco-synth-development-source.zip).
+**Fontes, testes e documentação:** [tinoco-synth-development-source-1.2.1.zip](tinoco-synth-development-source-1.2.1.zip).
 
-**Comandos MIDI:** [lista completa, CC a CC](COMANDOS-MIDI-1.2.md). **Mudanças desta versão:** [notas das correções](NOTAS-CORRECOES-1.2.md). **Resumo:** [funções e sons](RESUMO-TINOCO-SYNTH.md). **Validação:** [relatório de testes](VALIDATION-1.2.txt). **Integridade:** [checksums SHA-256](SHA256SUMS-tinoco-synth-1.2).
+**Comandos MIDI:** [lista completa, CC a CC](COMANDOS-MIDI-1.2.md). **Mudanças desta versão:** [notas das correções](NOTAS-CORRECOES-1.2.md). **Resumo:** [funções e sons](RESUMO-TINOCO-SYNTH.md). **Validação:** [relatório de testes](VALIDATION-1.2.1.txt). **Integridade:** [checksums SHA-256](SHA256SUMS-tinoco-synth-1.2.1).
 
 ## Novidades da 1.2
 
@@ -23,6 +23,8 @@ Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. Este 
 **Mute por track em quatro caminhos.** `GLO` + tecla preta 1–4, `HOME` > `MUTE` (K1–K4 = T1–T4), `HOME` > `MIXER` (K4) e MIDI Learn (CC por track). É a opção que faltava para o multi layer.
 
 **Cenas pelas teclas.** `GLO` + teclas brancas 9–13 (G4…D5) recuperam a cena da tecla; `REC` + a mesma tecla cicla A→B→C→D→nenhuma, escolha salva nas configurações.
+
+**Acesso rápido por SAVE.** O toque curto em `SAVE` continua abrindo o salvamento normal. Mantendo `SAVE` pressionado e tocando `OPT1`–`OPT4`, carregue diretamente os projetos A–D; `OPT5` e `OPT6` exibem `OPT EMPTY`. As atribuições existentes de cenas por `GLO`/`REC` permanecem intactas e não existe atribuição `REC+OPT`.
 
 **HOME com seis telas, a segunda é o MIXER.** K1 LEVEL, K2 PAN, K3 REV, K4 MUTE da track selecionada, com as quatro strips abaixo e `MIXER n/4` no rodapé. O knob `ALGORITHM` escolhe a track em qualquer tela.
 
