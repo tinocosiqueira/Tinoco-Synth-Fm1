@@ -2,6 +2,8 @@
 
 Editor web específico para o firmware customizado Tinoco Synth do M-VAVE FM-1.
 
+**Guia completo:** [conversão DX7, edição, envio do banco e localização de B1–B32 no FM-1](../../GUIA-EDITOR-FM6.md).
+
 ## Recursos
 
 - conexão Web MIDI com suporte a SysEx;
@@ -29,6 +31,16 @@ npm run build
 ```
 
 Use Chrome ou Edge em um computador com o FM-1 conectado por USB MIDI. A ferramenta não envia nada automaticamente ao importar ou editar; o envio precisa ser confirmado pelo usuário.
+
+## Procedimento recomendado
+
+1. Conecte o FM-1 por USB, autorize Web MIDI/SysEx e selecione a entrada e a saída MIDI.
+2. Importe um bulk DX7 `.syx` ou registros `.fm6` por **Selecionar DX7 / FM6**.
+3. Revise e organize os patches nos slots B1–B32.
+4. Use **Enviar banco** para gravar o banco persistente. Aguarde no monitor `Banco finalizado: rc=0`.
+5. No FM-1, selecione uma Track com engine **FM6**, abra **EDIT**, avance até **EDIT 2**, localize **SLOT** e gire até B1–B32.
+
+**Testar na Track 1** somente troca temporariamente a Track 1; não grava B1–B32. Program Change também não localiza os slots do banco FM6.
 
 ## Leitura do FM-1
 
