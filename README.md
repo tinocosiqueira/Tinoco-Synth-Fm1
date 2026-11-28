@@ -50,6 +50,8 @@ Foram adicionados `GM PIANO` e `GM DRUM` ao fim das listas, sem deslocar presets
 
 O repositório também inclui o [Tinoco Synth FM6 Editor](web/fm6-editor/), uma ferramenta web específica para converter bancos DX7, editar vozes FM6, organizar os slots B1-B32 e enviar bancos/vozes ao FM-1 por Web MIDI/SysEx. Consulte o [guia do editor](web/fm6-editor/README.md) para executar localmente e o [guia completo de conversão, envio e localização no FM-1](GUIA-EDITOR-FM6.md) para o procedimento físico no aparelho.
 
+**Pacote de sons convertidos:** o banco [tinoco-fm6-solicitados.syx](web/fm6-editor/packs/tinoco-solicitados/tinoco-fm6-solicitados.syx), os [24 registros FM6 individuais](web/fm6-editor/packs/tinoco-solicitados/fm6/), o [manifesto de origem](web/fm6-editor/packs/tinoco-solicitados/manifest.csv) e o [relatório de conversão](web/fm6-editor/packs/tinoco-solicitados/RELATORIO.md) estão disponíveis para importação no editor. O banco ocupa B1–B24.
+
 ## Validação e cautelas
 
 Build concluído e testes focados das funções desta versão aprovados (MIDI/clock, UI, layout de todas as telas, instalador). A suíte host integral tem falhas antigas registradas em `VALIDATION-1.1.txt` (renders de referência e memória de engines), não relacionadas a estas mudanças.

@@ -42,6 +42,10 @@ Use Chrome ou Edge em um computador com o FM-1 conectado por USB MIDI. A ferrame
 
 **Testar na Track 1** somente troca temporariamente a Track 1; não grava B1–B32. Program Change também não localiza os slots do banco FM6.
 
+## Pacote de sons convertidos
+
+O repositório inclui um banco pronto em [packs/tinoco-solicitados/tinoco-fm6-solicitados.syx](packs/tinoco-solicitados/tinoco-fm6-solicitados.syx), com 24 vozes organizadas em B1–B24. Os [arquivos FM6 individuais](packs/tinoco-solicitados/fm6/) podem ser importados separadamente. O [manifesto CSV](packs/tinoco-solicitados/manifest.csv) registra o nome solicitado, a origem e se a correspondência foi exata ou aproximada; o [relatório](packs/tinoco-solicitados/RELATORIO.md) documenta as limitações da coleção de origem.
+
 ## Leitura do FM-1
 
 - **Ler vozes Track 1–4** usa o comando `ED_FM6_GET` e carrega as quatro vozes atuais nas posições locais B1-B4 para edição/exportação.
