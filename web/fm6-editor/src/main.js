@@ -10,7 +10,7 @@ const state = {
 
 const clamp = (n, a, b) => Math.max(a, Math.min(b, Number(n) || 0));
 const ascii = b => String.fromCharCode(...b);
-const clean = s => (s || '').replace(/[^\x20-\x7e]/g, ' ').trim();
+const clean = s => { const text = s instanceof Uint8Array || Array.isArray(s) ? ascii(s) : String(s || ''); return text.replace(/[^\x20-\x7e]/g, ' ').trim(); };
 const asciiName = s => String(s || '').replace(/[^\x20-\x7e]/g, ' ').slice(0, 10).padEnd(10, ' ');
 const nameOf = data => clean(data ? data.slice(118, 128) : '') || 'UNTITLED';
 const bytes = u => u instanceof Uint8Array ? u : new Uint8Array(u);
