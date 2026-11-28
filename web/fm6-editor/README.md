@@ -29,3 +29,8 @@ npm run build
 ```
 
 Use Chrome ou Edge em um computador com o FM-1 conectado por USB MIDI. A ferramenta não envia nada automaticamente ao importar ou editar; o envio precisa ser confirmado pelo usuário.
+
+## Leitura do FM-1
+
+- **Ler vozes Track 1–4** usa o comando `ED_FM6_GET` e carrega as quatro vozes atuais nas posições locais B1-B4 para edição/exportação.
+- **Ler nomes B1-B32** usa `FM6B_LIST` e consulta somente ocupação e nomes do banco. O firmware Tinoco não implementa download dos bytes do banco customizado B1-B32; por isso esses slots não podem ser reconstruídos apenas pela leitura da lista.
