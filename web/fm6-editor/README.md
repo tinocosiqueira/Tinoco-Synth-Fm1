@@ -1,0 +1,31 @@
+# Tinoco Synth FM6 Editor
+
+Editor web específico para o firmware customizado Tinoco Synth do M-VAVE FM-1.
+
+## Recursos
+
+- conexão Web MIDI com suporte a SysEx;
+- importação e conversão de bancos DX7 (`.syx`) para FM6;
+- importação de registros `.fm6` e bancos SysEx Tinoco;
+- edição de nome, algoritmo, feedback, transpose, pitch envelope, LFO e seis operadores;
+- organização local dos patches nos slots B1-B32;
+- envio de voz para a Track 1 e envio de banco pelo protocolo `FM6B_BEGIN/WRITE/END`;
+- leitura `FM6B_LIST`, validação 7-bit e CRC-32 Tinoco;
+- exportação de bancos Tinoco em `.syx`.
+
+## Desenvolvimento
+
+Na pasta `web/fm6-editor/`:
+
+```bash
+npm install
+npm run dev
+```
+
+Para gerar a versão de produção:
+
+```bash
+npm run build
+```
+
+Use Chrome ou Edge em um computador com o FM-1 conectado por USB MIDI. A ferramenta não envia nada automaticamente ao importar ou editar; o envio precisa ser confirmado pelo usuário.

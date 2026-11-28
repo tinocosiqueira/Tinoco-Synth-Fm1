@@ -46,6 +46,10 @@ O firmware inclui engines FM6, DRUM, PHYS, VOICE, GRAIN, SAMPLE, SLICE, DIGITAL 
 
 Foram adicionados `GM PIANO` e `GM DRUM` ao fim das listas, sem deslocar presets antigos. O piano usa o multisample existente; a bateria é sintetizada e mapeia notas GM 35–81. Isso não constitui um banco General MIDI completo nem um novo banco de samples de bateria.
 
+## Ferramenta web FM6
+
+O repositório também inclui o [Tinoco Synth FM6 Editor](web/fm6-editor/), uma ferramenta web específica para converter bancos DX7, editar vozes FM6, organizar os slots B1-B32 e enviar bancos/vozes ao FM-1 por Web MIDI/SysEx. Consulte o [guia do editor](web/fm6-editor/README.md) para executar localmente.
+
 ## Validação e cautelas
 
 Build concluído e testes focados das funções desta versão aprovados (MIDI/clock, UI, layout de todas as telas, instalador). A suíte host integral tem falhas antigas registradas em `VALIDATION-1.1.txt` (renders de referência e memória de engines), não relacionadas a estas mudanças.
