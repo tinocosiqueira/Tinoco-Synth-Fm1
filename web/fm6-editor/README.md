@@ -46,6 +46,8 @@ Use Chrome ou Edge em um computador com o FM-1 conectado por USB MIDI. A ferrame
 
 O repositório inclui um banco pronto em [packs/tinoco-solicitados/tinoco-fm6-solicitados.syx](packs/tinoco-solicitados/tinoco-fm6-solicitados.syx), com 24 vozes organizadas em B1–B24. Os [arquivos FM6 individuais](packs/tinoco-solicitados/fm6/) podem ser importados separadamente. O [manifesto CSV](packs/tinoco-solicitados/manifest.csv) registra o nome solicitado, a origem e se a correspondência foi exata ou aproximada; o [relatório](packs/tinoco-solicitados/RELATORIO.md) documenta as limitações da coleção de origem.
 
+O [banco anterior FM6_DX7_IMPORT.syx](packs/dx7-import-20/FM6_DX7_IMPORT.syx) também está preservado, com [20 registros FM6 individuais](packs/dx7-import-20/fm6/), o [arquivo binário compacto](packs/dx7-import-20/FM6_DX7_IMPORT.bin), o [relatório JSON](packs/dx7-import-20/conversion_report.json) e as [instruções específicas](packs/dx7-import-20/INSTRUCOES_IMPORTACAO.md). Ele ocupa B1–B20 e deve ser tratado como banco separado do pacote atual de 24 patches.
+
 ## Leitura do FM-1
 
 - **Ler vozes Track 1–4** usa o comando `ED_FM6_GET` e carrega as quatro vozes atuais nas posições locais B1-B4 para edição/exportação.

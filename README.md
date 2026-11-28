@@ -52,6 +52,8 @@ O repositório também inclui o [Tinoco Synth FM6 Editor](web/fm6-editor/), uma 
 
 **Pacote de sons convertidos:** o banco [tinoco-fm6-solicitados.syx](web/fm6-editor/packs/tinoco-solicitados/tinoco-fm6-solicitados.syx), os [24 registros FM6 individuais](web/fm6-editor/packs/tinoco-solicitados/fm6/), o [manifesto de origem](web/fm6-editor/packs/tinoco-solicitados/manifest.csv) e o [relatório de conversão](web/fm6-editor/packs/tinoco-solicitados/RELATORIO.md) estão disponíveis para importação no editor. O banco ocupa B1–B24.
 
+**Pacote anterior DX7 → FM6:** o banco [FM6_DX7_IMPORT.syx](web/fm6-editor/packs/dx7-import-20/FM6_DX7_IMPORT.syx), o [banco binário](web/fm6-editor/packs/dx7-import-20/FM6_DX7_IMPORT.bin), os [20 arquivos FM6 individuais](web/fm6-editor/packs/dx7-import-20/fm6/), o [relatório JSON](web/fm6-editor/packs/dx7-import-20/conversion_report.json) e as [instruções de importação](web/fm6-editor/packs/dx7-import-20/INSTRUCOES_IMPORTACAO.md) também estão disponíveis. Esse banco ocupa B1–B20.
+
 ## Validação e cautelas
 
 Build concluído e testes focados das funções desta versão aprovados (MIDI/clock, UI, layout de todas as telas, instalador). A suíte host integral tem falhas antigas registradas em `VALIDATION-1.1.txt` (renders de referência e memória de engines), não relacionadas a estas mudanças.

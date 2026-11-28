@@ -1,0 +1,208 @@
+{
+  "format": "Tinoco FM6 bank transfer",
+  "slots_used": 20,
+  "slots_empty": 12,
+  "records": [
+    {
+      "slot": 1,
+      "requested": "E. PIANO 1",
+      "category": "E-Pianos",
+      "source": "rom1a.syx",
+      "position": 11,
+      "dx7_name": "E.PIANO 1",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 2,
+      "requested": "E. PIANO 2",
+      "category": "E-Pianos",
+      "source": "rom1b.syx",
+      "position": 11,
+      "dx7_name": "CLAV    2",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 3,
+      "requested": "E. PIANO 3",
+      "category": "E-Pianos",
+      "source": "rom1b.syx",
+      "position": 12,
+      "dx7_name": "CLAV    3",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 4,
+      "requested": "FULL TINES",
+      "category": "E-Pianos",
+      "source": "rom2a.syx",
+      "position": 5,
+      "dx7_name": "SAX BC",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 5,
+      "requested": "PIANO 1",
+      "category": "Pianos",
+      "source": "rom1b.syx",
+      "position": 8,
+      "dx7_name": "TOY PIANO",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 6,
+      "requested": "PIANO 2",
+      "category": "Pianos",
+      "source": "rom1b.syx",
+      "position": 9,
+      "dx7_name": "HARPSICH 2",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 7,
+      "requested": "PIANO 4",
+      "category": "Pianos",
+      "source": "rom2a.syx",
+      "position": 1,
+      "dx7_name": "PICCOLO",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 8,
+      "requested": "E. ORGAN 1",
+      "category": "Orgaos",
+      "source": "rom1a.syx",
+      "position": 17,
+      "dx7_name": "E.ORGAN 1",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 9,
+      "requested": "E. ORGAN 2",
+      "category": "Orgaos",
+      "source": "rom1b.syx",
+      "position": 17,
+      "dx7_name": "PIPES   2",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 10,
+      "requested": "PIPES 1",
+      "category": "Orgaos",
+      "source": "rom1a.syx",
+      "position": 18,
+      "dx7_name": "PIPES   1",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 11,
+      "requested": "PERC ORGAN",
+      "category": "Orgaos",
+      "source": "rom2a.syx",
+      "position": 11,
+      "dx7_name": "STRINGS 8",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 12,
+      "requested": "SYN-LEAD 1",
+      "category": "Synths",
+      "source": "rom1a.syx",
+      "position": 22,
+      "dx7_name": "MARIMBA",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 13,
+      "requested": "SYN-LEAD 2",
+      "category": "Synths",
+      "source": "rom1b.syx",
+      "position": 26,
+      "dx7_name": "GUITAR  6",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 14,
+      "requested": "SYN-BRASS 1",
+      "category": "Synths",
+      "source": "rom1b.syx",
+      "position": 4,
+      "dx7_name": "E.PIANO 3",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 15,
+      "requested": "CLAV 1",
+      "category": "Synths",
+      "source": "rom1a.syx",
+      "position": 13,
+      "dx7_name": "GUITAR  2",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 16,
+      "requested": "STRINGS 1",
+      "category": "Pads",
+      "source": "rom1a.syx",
+      "position": 5,
+      "dx7_name": "STRINGS 2",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 17,
+      "requested": "STRINGS 2",
+      "category": "Pads",
+      "source": "rom1a.syx",
+      "position": 6,
+      "dx7_name": "STRINGS 3",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 18,
+      "requested": "VOICE 1",
+      "category": "Pads",
+      "source": "rom1a.syx",
+      "position": 29,
+      "dx7_name": "REFS WHISL",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 19,
+      "requested": "SYN-ORCH",
+      "category": "Pads",
+      "source": "rom1b.syx",
+      "position": 29,
+      "dx7_name": "HARP    1",
+      "status": "CONVERTIDO",
+      "warnings": []
+    },
+    {
+      "slot": 20,
+      "requested": "FANTASY",
+      "category": "Pads",
+      "source": "rom2a.syx",
+      "position": 28,
+      "dx7_name": "BELLS",
+      "status": "CONVERTIDO",
+      "warnings": []
+    }
+  ],
+  "note": "O TXT recebido contém 20 entradas, embora a solicitação mencione 24."
+}
