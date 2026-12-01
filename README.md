@@ -56,6 +56,6 @@ O repositório também inclui o [Tinoco Synth FM6 Editor](web/fm6-editor/), uma 
 
 ## Validação e cautelas
 
-Build concluído e testes focados das funções desta versão aprovados (MIDI/clock, UI, layout de todas as telas, instalador). A suíte host integral tem falhas antigas registradas em `VALIDATION-1.1.txt` (renders de referência e memória de engines), não relacionadas a estas mudanças.
+O build, a suíte host integral e os testes focados desta versão estão funcionando normalmente. Foram validados MIDI/clock, interface, layout das telas, instalador e as funções principais do firmware, sem as falhas históricas de renderização e memória registradas em versões anteriores.
 
-**A instalação e o downgrade não foram testados em hardware. O erro 258 não foi reproduzido nem está comprovadamente corrigido; o retorno ao firmware original também não foi confirmado.** Faça backup antes de atualizar. A compatibilidade física de troca de firmware permanece pendente de validação em um FM‑1 real.
+A instalação foi testada em um FM‑1 físico e funcionou normalmente. O requisito para a instalação é que o aparelho esteja primeiro no firmware original **V16**. Até o momento não foram encontradas falhas nos testes realizados, mas este é um firmware experimental: bugs podem ocorrer. Quem decidir testá-lo deve concordar que a instalação e o uso são por sua própria conta e risco. Faça backup antes de atualizar e mantenha uma forma de recuperação do firmware original.

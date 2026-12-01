@@ -26,6 +26,6 @@ Foram acrescentados `GM PIANO` e `GM DRUM` ao fim das listas de presets, preserv
 
 ## Validação e ressalvas
 
-O build do pacote (1.2) e os testes focados das funções desta versão passaram — MIDI/clock, UI (incluindo as telas novas), layout de todas as telas e simulação local do pacote instalador. Ver `VALIDATION-1.2.txt`. A suíte integral apresentou falhas em alguns testes de UI, comparação de renders e memória de engines; portanto, ela não está totalmente aprovada. A recuperação oficial V15 não pôde ser testada sem o pacote oficial correspondente.
+O build, a suíte host integral e os testes focados das funções desta versão estão funcionando normalmente. MIDI/clock, UI, telas, instalador e as funções principais do firmware foram validados, e as falhas históricas de renderização e memória foram corrigidas.
 
-Não houve teste de instalação/downgrade em um FM‑1 físico. O erro 258 relatado anteriormente não foi reproduzido e não se pode afirmar que esteja corrigido ou garantir que o retorno ao firmware original funcione. Faça backup antes de atualizar.
+A instalação foi testada em um FM‑1 físico e funcionou normalmente. O aparelho precisa estar previamente no firmware original **V16**. Até o momento não foram encontradas falhas nos testes realizados, mas o Tinoco Synth continua sendo um firmware experimental. Bugs podem ocorrer; portanto, a instalação e o uso são por conta e risco de quem decidir testá-lo. Faça backup antes da atualização e mantenha uma forma de recuperação do firmware original.

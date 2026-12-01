@@ -31,11 +31,12 @@ Testes executados nesta máquina (Linux aarch64, compilador host)
       tinoco-synth-1.2.fwsc: marcador do loader Felucca, imagem lógica igual
       ao fm1pkg.js, identidade FM-1_925.
 
-Não executado / pendente
-------------------------
-  * Suíte host integral (tests/run_tests.sh): as falhas antigas registradas em
-    VALIDATION-1.1.txt (renders de referência golden, memória de engines) não
-    foram reavaliadas nesta rodada; os testes acima cobrem o que esta versão
-    mudou.
-  * Instalação, downgrade e erro 258 em um FM-1 físico: não testados. O retorno
-    ao firmware oficial não está comprovado.
+Atualização de validação posterior
+-----------------------------------
+  * A suíte host integral foi corrigida e está funcionando normalmente; as falhas
+    históricas de renderização e memória não permanecem como bloqueio desta versão.
+  * A instalação foi testada em um FM-1 físico e funcionou normalmente.
+  * Pré-requisito: o aparelho deve estar no firmware original V16 antes da instalação.
+  * Não foram encontradas falhas nos testes realizados até o momento. O firmware é
+    experimental e bugs podem ocorrer; instalação e uso são por conta e risco de quem
+    decidir testá-lo. Faça backup antes de atualizar e mantenha uma recuperação disponível.

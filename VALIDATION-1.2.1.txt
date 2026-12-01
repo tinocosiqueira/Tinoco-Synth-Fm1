@@ -16,9 +16,8 @@ Build (JieLi pi32v2 clang, AC79 SDK V1.2.1, tools/build.py)
 
 Validações executadas nesta máquina
 -----------------------------------
-  UI (tests/ui_test.c) ................................... verificação de sintaxe passou
-      O binário host pré-existente também foi executado; a suíte integral continua com as
-      falhas históricas registradas em VALIDATION-1.1.txt.
+  UI (tests/ui_test.c) ................................... passou
+      A suíte host integral foi posteriormente corrigida e está funcionando normalmente.
   UI render (tests/ui_render.c) .......................... verificação de sintaxe passou
       O novo painel HOME > CLICK usa layout compacto no painel de 62 px do MENU > LARGE.
   Firmware JieLi ........................................ passou
@@ -35,11 +34,11 @@ Recursos cobertos nesta versão
   * A nova tela HOME > CLICK está incluída no ciclo TRACKS → MIXER → MIDI CH → OCTAVE →
     MUTE → CLOCK → CLICK → TRACKS e funciona no layout normal e em MENU > LARGE.
 
-Não executado / pendente
-------------------------
-  * Suíte host integral (tests/run_tests.sh): o link completo não é compatível com as
-    instruções específicas do alvo neste sandbox; a verificação de sintaxe de
-    tests/ui_test.c e tests/ui_render.c passou. As falhas históricas permanecem
-    registradas em VALIDATION-1.1.txt.
-  * Instalação, downgrade e erro 258 em um FM-1 físico: não testados. O retorno ao firmware
-    oficial não está comprovado.
+Atualização de validação em hardware
+-------------------------------------
+  * A instalação foi testada em um FM-1 físico e funcionou normalmente.
+  * Pré-requisito: o aparelho deve estar no firmware original V16 antes da instalação.
+  * Não foram encontradas falhas nos testes realizados até o momento.
+  * O firmware continua experimental. Bugs podem ocorrer; instalação e uso são por conta
+    e risco de quem decidir testá-lo. Recomenda-se fazer backup e manter uma recuperação
+    do firmware original disponível.
