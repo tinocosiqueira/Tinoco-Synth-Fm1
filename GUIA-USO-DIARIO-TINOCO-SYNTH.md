@@ -103,7 +103,15 @@ No envelope, o sustain usa **CC78**. O **CC64** é reservado para a função de 
 
 O Program Change também pode selecionar timbres. A numeração é baseada em zero: por exemplo, o valor PC 9 seleciona o décimo timbre da lista correspondente.
 
-## 7. Adição de sons FM6
+## 7. Controlador USB sem computador
+
+A variante experimental com USB MIDI Host permite usar um SMC Pad Pocket diretamente com o FM‑1. Ela recebe Note On, Note Off, velocity, CC, pitch bend, Program Change, channel aftertouch e clock MIDI. O roteamento usa os mesmos canais e Tracks da entrada MIDI convencional.
+
+A porta do FM‑1 não alimenta o controlador com 5 V. Use um hub USB alimentado ou um adaptador Host com alimentação externa. Um cabo direto pode deixar o SMC Pad Pocket sem energia e não produzir enumeração.
+
+O firmware convencional `1.2.1` continua configurado como USB Device para computador. A variante experimental pronta está identificada como `1.2.1-HOST-2026.12.08` e usa `FELUCCA_USB_HOST=1 FELUCCA_USB_HOST_DEFAULT=1`. O procedimento técnico completo está em [USB-MIDI-HOST-SMC-PAD.md](USB-MIDI-HOST-SMC-PAD.md).
+
+## 8. Adição de sons FM6
 
 A ferramenta web **Tinoco Synth FM6 Editor** foi criada para importar, converter, editar e enviar sons para o banco FM6 do FM‑1.
 
@@ -130,7 +138,7 @@ O editor funciona em Chrome ou Edge no computador, com o FM‑1 conectado por US
 
 A importação não envia o som automaticamente. Primeiro o arquivo é carregado na biblioteca local do navegador. O envio só acontece quando o usuário escolhe explicitamente **Enviar banco** ou **Testar na Track 1**.
 
-## 8. Edição dos sons FM6
+## 9. Edição dos sons FM6
 
 Cada voz FM6 possui seis operadores. No editor é possível modificar:
 
@@ -149,7 +157,7 @@ Cada voz FM6 possui seis operadores. No editor é possível modificar:
 
 As alterações são feitas localmente no editor até que o usuário decida enviá-las ao FM‑1.
 
-## 9. Banco B1–B32 e teste na Track 1
+## 10. Banco B1–B32 e teste na Track 1
 
 O banco FM6 persistente possui os slots **B1 a B32**. Depois de enviar um banco corretamente, o som pode ser localizado no FM‑1 por este caminho:
 
@@ -172,7 +180,7 @@ O editor inclui dois pacotes já preparados:
 
 Eles devem ser tratados como bancos separados para não misturar as posições.
 
-## 10. Leitura e backup
+## 11. Leitura e backup
 
 O botão **Ler vozes Track 1–4** solicita ao FM‑1 os sons que estão atualmente carregados nas quatro Tracks e coloca as respostas localmente em B1–B4 para inspeção ou exportação.
 
@@ -185,7 +193,7 @@ Antes de fazer alterações importantes:
 3. anote qual cena e qual banco estavam sendo usados;
 4. somente depois envie novas configurações ao FM‑1.
 
-## 11. Uso como sintetizador do dia a dia
+## 12. Uso como sintetizador do dia a dia
 
 Uma forma prática de organizar o FM‑1 é preparar cada Track com uma função fixa:
 
@@ -198,7 +206,7 @@ Depois, crie cenas para cada música ou parte da apresentação. Configure os ca
 
 Assim, o FM‑1 deixa de ser apenas um módulo de sons e passa a funcionar como um pequeno sintetizador multitimbral: quatro Tracks, sons FM6 personalizados, cenas para troca rápida, metrônomo, click separado, controle MIDI e ferramentas para manter a biblioteca organizada.
 
-## 12. Cuidados importantes
+## 13. Cuidados importantes
 
 - Faça backup antes de substituir um banco.
 - Confirme sempre a porta MIDI de entrada e a porta de saída.

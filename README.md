@@ -2,6 +2,8 @@
 
 Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. Este repositório reúne o pacote instalável, fontes e documentação do projeto.
 
+**Identificação das variantes:** `1.2.1` é o firmware convencional, com USB Device. `1.2.1-HOST-2026.12.08` é o build experimental com USB MIDI Host automático, CDC desabilitado e USB Audio desabilitado.
+
 ## Downloads
 
 **Firmware pronto para instalação (1.2.1):** [tinoco-synth-1.2.1.fwsc](tinoco-synth-1.2.1.fwsc). É o pacote completo com app e loader. Não instale o arquivo `.bin` isolado que possa aparecer no pacote de fontes.
@@ -9,6 +11,10 @@ Firmware customizado para M‑VAVE FM‑1, derivado da base Felucca 1.8.2. Este 
 **Versão anterior (1.1):** [tinoco-synth-fm1-actions-scenes.fwsc](tinoco-synth-fm1-actions-scenes.fwsc).
 
 **Fontes, testes e documentação:** [tinoco-synth-development-source-1.2.1.zip](tinoco-synth-development-source-1.2.1.zip).
+
+**Fontes com USB MIDI Host experimental:** [tinoco-synth-development-source-1.2.1-usb-host.zip](tinoco-synth-development-source-1.2.1-usb-host.zip). A variante recebe MIDI de controladores USB, mas exige hub ou adaptador com alimentação externa. Consulte o [guia do SMC Pad Pocket](USB-MIDI-HOST-SMC-PAD.md).
+
+**Firmware `1.2.1-HOST-2026.12.08` experimental:** [tinoco-synth-1.2.1-usb-host.fwsc](tinoco-synth-1.2.1-usb-host.fwsc). Este pacote foi compilado com Host automático, CDC desabilitado e USB Audio desabilitado. Confira o [checksum do pacote Host](SHA256SUMS-tinoco-synth-1.2.1-usb-host) antes de usar.
 
 **Comandos MIDI:** [lista completa, CC a CC](COMANDOS-MIDI-1.2.md). **Mudanças desta versão:** [notas das correções](NOTAS-CORRECOES-1.2.md). **Resumo:** [funções e sons](RESUMO-TINOCO-SYNTH.md). **Validação:** [relatório de testes](VALIDATION-1.2.1.txt). **Integridade:** [checksums SHA-256](SHA256SUMS-tinoco-synth-1.2.1).
 
@@ -53,6 +59,14 @@ O repositório também inclui o [Tinoco Synth FM6 Editor](web/fm6-editor/), uma 
 **Pacote de sons convertidos:** o banco [tinoco-fm6-solicitados.syx](web/fm6-editor/packs/tinoco-solicitados/tinoco-fm6-solicitados.syx), os [24 registros FM6 individuais](web/fm6-editor/packs/tinoco-solicitados/fm6/), o [manifesto de origem](web/fm6-editor/packs/tinoco-solicitados/manifest.csv) e o [relatório de conversão](web/fm6-editor/packs/tinoco-solicitados/RELATORIO.md) estão disponíveis para importação no editor. O banco ocupa B1–B24.
 
 **Pacote anterior DX7 → FM6:** o banco [FM6_DX7_IMPORT.syx](web/fm6-editor/packs/dx7-import-20/FM6_DX7_IMPORT.syx), o [banco binário](web/fm6-editor/packs/dx7-import-20/FM6_DX7_IMPORT.bin), os [20 arquivos FM6 individuais](web/fm6-editor/packs/dx7-import-20/fm6/), o [relatório JSON](web/fm6-editor/packs/dx7-import-20/conversion_report.json) e as [instruções de importação](web/fm6-editor/packs/dx7-import-20/INSTRUCOES_IMPORTACAO.md) também estão disponíveis. Esse banco ocupa B1–B20.
+
+## USB MIDI Host experimental
+
+O pacote `1.2.1-HOST-2026.12.08` adiciona suporte de build para receber MIDI diretamente de controladores USB, incluindo o SMC Pad Pocket. Ele foi compilado com `FELUCCA_USB_HOST=1`, `FELUCCA_USB_HOST_DEFAULT=1`, `FELUCCA_CDC=0` e `FELUCCA_UAC=0`. O firmware convencional `1.2.1` continua no modo USB Device.
+
+A porta do FM‑1 não fornece VBUS de 5 V no modo Host. Use um hub USB alimentado ou um adaptador Host com fonte externa. O build foi validado pela toolchain e pelos testes de host, mas o pacote ainda não foi testado fisicamente com um SMC Pad Pocket.
+
+Leia o [procedimento completo](USB-MIDI-HOST-SMC-PAD.md).
 
 ## Validação e cautelas
 
