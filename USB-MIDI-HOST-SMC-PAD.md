@@ -1,12 +1,14 @@
-# Tinoco Synth 1.2.1-HOST-2026.12.08 — USB MIDI Host para o SMC Pad Pocket
+# Tinoco Synth 1.2.1-USB-MODE-2026.12.09 — USB MIDI Host para o SMC Pad Pocket
 
-Esta é a variante experimental `1.2.1-HOST-2026.12.08` do Tinoco Synth. Ela permite que o M‑VAVE FM‑1 receba MIDI de um controlador USB, como o M‑VAVE SMC Pad Pocket, sem computador, celular ou caixa USB MIDI Host entre os equipamentos.
+Esta é a variante experimental configurável do Tinoco Synth. Ela permite que o M‑VAVE FM‑1 receba MIDI de um controlador USB, como o M‑VAVE SMC Pad Pocket, sem computador, celular ou caixa USB MIDI Host entre os equipamentos. O modo padrão é `DEVICE`, então o computador continua reconhecendo o FM‑1 até que `HOST` seja selecionado.
 
 ## O que foi implementado
 
-O pacote de fontes contém um host USB MIDI 1.0 para a porta USB0 do FM‑1. Ele enumera controladores diretamente ou por um hub, identifica interfaces MIDI streaming e recebe eventos USB MIDI de 4 bytes. Os eventos são encaminhados ao mesmo anel MIDI usado pela entrada USB convencional e pelo MIDI TRS.
+O pacote contém um host USB MIDI 1.0 para a porta USB do FM‑1. Ele enumera controladores diretamente ou por um hub, identifica interfaces MIDI streaming e recebe eventos USB MIDI de 4 bytes. Os eventos são encaminhados ao mesmo anel MIDI usado pela entrada USB convencional e pelo MIDI TRS.
 
 São aceitos Note On, Note Off, velocity, Control Change, pitch bend, Program Change, channel aftertouch e clock/start/continue/stop. SysEx do controlador não é encaminhado. O suporte é para USB MIDI 1.0 full-speed, com endpoints de entrada bulk ou interrupt.
+
+A opção `USB MODE` fica em `MENU → SYSTEM`. `DEVICE` mantém o funcionamento convencional com computador e editor. `HOST` ativa o controlador USB. A seleção é salva ao fechar o menu e permanece depois de desligar e ligar o FM‑1. O ID `33` também foi reservado para a opção no menu do editor.
 
 ## Limitação elétrica obrigatória
 
@@ -14,35 +16,39 @@ A porta USB do FM‑1 não fornece 5 V VBUS no modo Host. O SMC Pad Pocket é al
 
 O hub deve ser USB 2.0 full-speed compatível. O host aceita um hub, mas não hubs aninhados. Não use o hub para outro dispositivo durante o teste inicial.
 
-## Como a variante é gerada
+## Procedimento pelo menu
 
-No diretório do pacote de fontes, use o perfil Host dedicado com estas variáveis:
+1. Instale o pacote `tinoco-synth-1.2.1-usb-host-device.fwsc` somente em um FM‑1 que esteja no firmware original V16. Faça backup e mantenha uma forma de recuperação.
+2. Ligue o FM‑1 ao computador em `USB MODE = DEVICE` para confirmar que o computador e o editor o reconhecem.
+3. No FM‑1, abra `MENU → SYSTEM → USB MODE`.
+4. Selecione `HOST` e feche o menu. O firmware salva a preferência e reinicializa a sessão USB quando necessário.
+5. Desligue o FM‑1, conecte o hub alimentado e ligue o SMC Pad Pocket a uma porta downstream do hub.
+6. Conecte a porta Host do hub ao FM‑1 com o cabo ou adaptador compatível.
+7. Ligue o FM‑1 e aguarde a enumeração. A tela INFO deve indicar `HOST`.
+8. Toque um pad e confira a Track e o canal MIDI configurados no Tinoco Synth.
 
-```sh
-FELUCCA_USB_HOST=1 FELUCCA_USB_HOST_DEFAULT=1 FELUCCA_CDC=0 FELUCCA_UAC=0 python3 tools/build.py
-```
+A tela INFO pode mostrar `HOST` quando o host está selecionado. Em `DEVICE`, ela pode indicar `DEVICE WAIT` enquanto aguarda o computador ou `DEVICE MIDI` quando a conexão MIDI está ativa.
 
-`FELUCCA_USB_HOST=1` inclui o driver Host no aplicativo. `FELUCCA_USB_HOST_DEFAULT=1` solicita o modo Host depois do boot. `FELUCCA_CDC=0` e `FELUCCA_UAC=0` retiram as funções de comunicação serial e áudio USB para preservar a margem de RAM no perfil controlador. O build padrão mantém `FELUCCA_USB_HOST=0` e continua apresentando o FM‑1 como USB Device para computador e editor.
-
-O loader sempre força o Host para desligado. Isso mantém o caminho de atualização USB em modo Device.
-
-## Conexão física
-
-1. Desligue o FM‑1 e o SMC Pad Pocket.
-2. Conecte uma fonte USB ao hub alimentado.
-3. Ligue o SMC Pad Pocket a uma porta downstream do hub.
-4. Ligue a porta Host do hub ao FM‑1 com o cabo/adaptador compatível com USB Host.
-5. Ligue o FM‑1.
-6. Aguarde a enumeração. Depois toque um pad e confira a Track e o canal MIDI configurados.
+## Roteamento MIDI
 
 O roteamento continua sendo o do Tinoco Synth. Configure cada Track para o canal do controlador ou use `ALL`. A opção `MIDI IN` define o modo de roteamento entre bloco de canais, Track selecionada e atribuições individuais.
 
-## Verificação no firmware
+## Retorno ao computador e ao editor
 
-A página de informações USB deve sair de espera e indicar MIDI quando um dispositivo compatível for enumerado. Um dispositivo sem MIDI, um cabo sem alimentação ou um controlador de baixa velocidade não inicia uma sessão MIDI.
+Antes de usar o FM‑1 com computador ou editor, abra `MENU → SYSTEM → USB MODE`, selecione `DEVICE` e feche o menu. Desligue e ligue o FM‑1 se a tela INFO não mudar para `DEVICE WAIT` ou `DEVICE MIDI`. Depois conecte o cabo ao computador. A opção fica salva como `DEVICE` para os próximos reinícios.
 
-O controlador deve enviar mensagens MIDI padrão. LEDs, configurações proprietárias e SysEx específicos do SMC Pad Pocket não são necessários para tocar os pads e não são tratados pelo host.
+## Como a variante é gerada
+
+No diretório do pacote de fontes, use o perfil configurável com estas variáveis:
+
+```sh
+FELUCCA_USB_HOST=1 FELUCCA_USB_HOST_DEFAULT=0 FELUCCA_CDC=1 FELUCCA_UAC=0 FELUCCA_UAC_AS_FIRST=0 JIELI_DOCKER=0 python3 tools/build.py
+```
+
+`FELUCCA_USB_HOST=1` inclui o driver Host no aplicativo. `FELUCCA_USB_HOST_DEFAULT=0` deixa `DEVICE` como padrão. `FELUCCA_CDC=1` mantém a comunicação serial do modo Device. `FELUCCA_UAC=0` e `FELUCCA_UAC_AS_FIRST=0` deixam USB Audio desativado para preservar a margem de RAM. O loader força o Host para desligado e mantém o caminho de atualização USB em modo Device.
 
 ## Estado de validação
 
-Os testes de host cobrem enumeração, descritores inválidos, entrada MIDI, pressão do anel, desconexão, reconexão, hubs, endpoints de entrada e saída e retorno ao modo Device. O perfil dedicado foi compilado e empacotado com sucesso: `felucca.bin` de 439.996 bytes, `ota.bin` de 7.130 bytes e `.fwsc` de 610.286 bytes. A validação física específica com FM‑1, hub alimentado e SMC Pad Pocket ainda não foi realizada. Não instale automaticamente o pacote Host no aparelho.
+A suíte automatizada validou enumeração direta e por hub, descritores inválidos, entrada MIDI, saída MIDI, pressão do anel, desconexão, reconexão, endpoints de entrada e saída, troca entre Host e Device, CDC e loader. O build aprovado tem aplicação de 447.680 bytes, RAM `.data + .bss` de 67.412 bytes em 73.728 e margem de 6.316 bytes. O pacote `.fwsc` tem 610.286 bytes.
+
+A alternância física com o SMC Pad Pocket, hub alimentado e FM‑1 real ainda aguarda teste do usuário. Não instale automaticamente o pacote e use-o por sua própria conta e risco.

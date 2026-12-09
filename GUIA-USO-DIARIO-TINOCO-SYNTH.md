@@ -109,7 +109,7 @@ A variante experimental com USB MIDI Host permite usar um SMC Pad Pocket diretam
 
 A porta do FM‑1 não alimenta o controlador com 5 V. Use um hub USB alimentado ou um adaptador Host com alimentação externa. Um cabo direto pode deixar o SMC Pad Pocket sem energia e não produzir enumeração.
 
-O firmware convencional `1.2.1` continua configurado como USB Device para computador. A variante experimental pronta está identificada como `1.2.1-HOST-2026.12.08` e usa `FELUCCA_USB_HOST=1 FELUCCA_USB_HOST_DEFAULT=1`. O procedimento técnico completo está em [USB-MIDI-HOST-SMC-PAD.md](USB-MIDI-HOST-SMC-PAD.md).
+O firmware convencional `1.2.1` continua configurado como USB Device para computador. A variante configurável pronta está identificada como `1.2.1-USB-MODE-2026.12.09`. Ela inicia em `DEVICE`, mantém o computador e o editor funcionando e permite selecionar `HOST` em `MENU → SYSTEM → USB MODE`. A seleção fica salva após reiniciar. O procedimento técnico completo está em [USB-MIDI-HOST-SMC-PAD.md](USB-MIDI-HOST-SMC-PAD.md).
 
 ## 8. Adição de sons FM6
 
