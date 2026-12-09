@@ -8,7 +8,7 @@ O pacote contém um host USB MIDI 1.0 para a porta USB do FM‑1. Ele enumera co
 
 São aceitos Note On, Note Off, velocity, Control Change, pitch bend, Program Change, channel aftertouch e clock/start/continue/stop. SysEx do controlador não é encaminhado. O suporte é para USB MIDI 1.0 full-speed, com endpoints de entrada bulk ou interrupt.
 
-A opção `USB MODE` fica em `MENU → SYSTEM`. `DEVICE` mantém o funcionamento convencional com computador e editor. `HOST` ativa o controlador USB. A seleção é salva ao fechar o menu e permanece depois de desligar e ligar o FM‑1. O ID `33` também foi reservado para a opção no menu do editor.
+A opção `USB MODE` fica em `MENU → SYSTEM`. `DEVICE` mantém o funcionamento convencional com computador e editor. `HOST` ativa o controlador USB. A seleção é salva ao fechar o menu e permanece depois de desligar e ligar o FM‑1. Ao mudar o valor, a tela deve atualizar imediatamente e mostrar `USB HOST: RESTART` ou `USB DEVICE: RESTART`; isso confirma que a solicitação de troca foi registrada. O ID `33` também foi reservado para a opção no menu do editor.
 
 ## Limitação elétrica obrigatória
 
@@ -21,7 +21,7 @@ O hub deve ser USB 2.0 full-speed compatível. O host aceita um hub, mas não hu
 1. Instale o pacote `tinoco-synth-1.2.1-usb-host-device.fwsc` somente em um FM‑1 que esteja no firmware original V16. Faça backup e mantenha uma forma de recuperação.
 2. Ligue o FM‑1 ao computador em `USB MODE = DEVICE` para confirmar que o computador e o editor o reconhecem.
 3. No FM‑1, abra `MENU → SYSTEM → USB MODE`.
-4. Selecione `HOST` e feche o menu. O firmware salva a preferência e reinicializa a sessão USB quando necessário.
+4. Selecione `HOST` e confirme que o valor mudou na mesma tela. Feche o menu. O firmware salva a preferência e reinicializa a sessão USB quando necessário.
 5. Desligue o FM‑1, conecte o hub alimentado e ligue o SMC Pad Pocket a uma porta downstream do hub.
 6. Conecte a porta Host do hub ao FM‑1 com o cabo ou adaptador compatível.
 7. Ligue o FM‑1 e aguarde a enumeração. A tela INFO deve indicar `HOST`.
@@ -51,4 +51,4 @@ FELUCCA_USB_HOST=1 FELUCCA_USB_HOST_DEFAULT=0 FELUCCA_CDC=1 FELUCCA_UAC=0 FELUCC
 
 A suíte automatizada validou enumeração direta e por hub, descritores inválidos, entrada MIDI, saída MIDI, pressão do anel, desconexão, reconexão, endpoints de entrada e saída, troca entre Host e Device, CDC e loader. O build aprovado tem aplicação de 447.680 bytes, RAM `.data + .bss` de 67.412 bytes em 73.728 e margem de 6.316 bytes. O pacote `.fwsc` tem 610.286 bytes.
 
-A alternância física com o SMC Pad Pocket, hub alimentado e FM‑1 real ainda aguarda teste do usuário. Não instale automaticamente o pacote e use-o por sua própria conta e risco.
+A alternância física com o SMC Pad Pocket, hub alimentado e FM‑1 real ainda aguarda teste do usuário. Se a tela não mostrar a mensagem de reinício ou o valor só mudar depois de trocar de tela, use a revisão mais recente do pacote. Não instale automaticamente o pacote e use-o por sua própria conta e risco.
