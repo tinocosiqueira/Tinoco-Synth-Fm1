@@ -1,0 +1,232 @@
+{
+  "source": "/tmp/fm1-browser-banks/fm1-bank-a.syx",
+  "bank": "A",
+  "voices": [
+    {
+      "slot": 1,
+      "name": "PIANO 2",
+      "source_name": "PIANO 2",
+      "warnings": [],
+      "source_voice": 1
+    },
+    {
+      "slot": 2,
+      "name": "ORGAN 2",
+      "source_name": "Organ 2",
+      "warnings": [],
+      "source_voice": 2
+    },
+    {
+      "slot": 3,
+      "name": "E.PIANO  2",
+      "source_name": "E.PIANO  2",
+      "warnings": [],
+      "source_voice": 3
+    },
+    {
+      "slot": 4,
+      "name": "E.PIANO  1",
+      "source_name": "E.PIANO  1",
+      "warnings": [],
+      "source_voice": 4
+    },
+    {
+      "slot": 5,
+      "name": "ORGAN 1",
+      "source_name": "ORGAN 1",
+      "warnings": [],
+      "source_voice": 5
+    },
+    {
+      "slot": 6,
+      "name": "SYN LEAD 2",
+      "source_name": "SYN LEAD 2",
+      "warnings": [],
+      "source_voice": 6
+    },
+    {
+      "slot": 7,
+      "name": "HONKEY.P.F",
+      "source_name": "HONKEY.P.F",
+      "warnings": [],
+      "source_voice": 7
+    },
+    {
+      "slot": 8,
+      "name": "PIANO    3",
+      "source_name": "PIANO    3",
+      "warnings": [],
+      "source_voice": 8
+    },
+    {
+      "slot": 9,
+      "name": "GLASS WASH",
+      "source_name": "GLASS WASH",
+      "warnings": [],
+      "source_voice": 9
+    },
+    {
+      "slot": 10,
+      "name": "PIANO    1",
+      "source_name": "PIANO    1",
+      "warnings": [],
+      "source_voice": 10
+    },
+    {
+      "slot": 11,
+      "name": "METAL PNO.",
+      "source_name": "METAL PNO.",
+      "warnings": [],
+      "source_voice": 11
+    },
+    {
+      "slot": 12,
+      "name": "CEMBABELL",
+      "source_name": "CEMBABELL",
+      "warnings": [],
+      "source_voice": 12
+    },
+    {
+      "slot": 13,
+      "name": "DX-PIANO",
+      "source_name": "DX-PIANO",
+      "warnings": [],
+      "source_voice": 13
+    },
+    {
+      "slot": 14,
+      "name": "DX-CP",
+      "source_name": "DX-CP",
+      "warnings": [],
+      "source_voice": 14
+    },
+    {
+      "slot": 15,
+      "name": "TINE PIANO",
+      "source_name": "Tine Piano",
+      "warnings": [],
+      "source_voice": 15
+    },
+    {
+      "slot": 16,
+      "name": "WONDERLAND",
+      "source_name": "Wonderland",
+      "warnings": [],
+      "source_voice": 16
+    },
+    {
+      "slot": 17,
+      "name": "WAVEPIANO",
+      "source_name": "WavePiano",
+      "warnings": [],
+      "source_voice": 17
+    },
+    {
+      "slot": 18,
+      "name": "SYNTH LEAD",
+      "source_name": "Synth Lead",
+      "warnings": [],
+      "source_voice": 18
+    },
+    {
+      "slot": 19,
+      "name": "INDIA",
+      "source_name": "India",
+      "warnings": [],
+      "source_voice": 19
+    },
+    {
+      "slot": 20,
+      "name": "MOOG 1",
+      "source_name": "MOOG 1",
+      "warnings": [],
+      "source_voice": 20
+    },
+    {
+      "slot": 21,
+      "name": "MOOG 2",
+      "source_name": "MOOG 2",
+      "warnings": [],
+      "source_voice": 21
+    },
+    {
+      "slot": 22,
+      "name": "MOOG 3",
+      "source_name": "MOOG 3",
+      "warnings": [],
+      "source_voice": 22
+    },
+    {
+      "slot": 23,
+      "name": "MOOG 4",
+      "source_name": "MOOG 4",
+      "warnings": [],
+      "source_voice": 23
+    },
+    {
+      "slot": 24,
+      "name": "FENDER 2",
+      "source_name": "FENDER 2",
+      "warnings": [],
+      "source_voice": 24
+    },
+    {
+      "slot": 25,
+      "name": "HARD HABIT",
+      "source_name": "HARD HABIT",
+      "warnings": [],
+      "source_voice": 25
+    },
+    {
+      "slot": 26,
+      "name": "MELO EP",
+      "source_name": "MELO EP",
+      "warnings": [],
+      "source_voice": 26
+    },
+    {
+      "slot": 27,
+      "name": "MOD ON",
+      "source_name": "MOD ON",
+      "warnings": [],
+      "source_voice": 27
+    },
+    {
+      "slot": 28,
+      "name": "E.PIANO 3",
+      "source_name": "E.PIANO 3",
+      "warnings": [],
+      "source_voice": 28
+    },
+    {
+      "slot": 29,
+      "name": "ELEC GRAND",
+      "source_name": "ELEC GRAND",
+      "warnings": [],
+      "source_voice": 29
+    },
+    {
+      "slot": 30,
+      "name": "B.J. RHODS",
+      "source_name": "B.J. RHODS",
+      "warnings": [],
+      "source_voice": 30
+    },
+    {
+      "slot": 31,
+      "name": "WURLITZER",
+      "source_name": "WURLITZER",
+      "warnings": [],
+      "source_voice": 31
+    },
+    {
+      "slot": 32,
+      "name": "> EMU RHDS",
+      "source_name": "> EMU RHDS",
+      "warnings": [],
+      "source_voice": 32
+    }
+  ],
+  "dx7_checksum": 29,
+  "tinoco_crc32": "6c77f9ad"
+}
